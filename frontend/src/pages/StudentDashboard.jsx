@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import Navbar from "../components/Navbar"
 import API from "../services/api"
 import jsPDF from "jspdf"
 import StudentNavbar from "../components/StudentNavbar"
@@ -43,19 +42,23 @@ function StudentDashboard() {
 
    }, [])
 
-   if (!student) {
+if (!student) {
 
-      return (
+   return (
 
-         <h1 className="text-center mt-10">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 flex justify-center items-center">
+
+         <h1 className="text-white text-3xl">
 
             Loading...
 
          </h1>
 
-      )
+      </div>
 
-   }
+   )
+
+}
 
    const getGrade = () => {
 
@@ -97,144 +100,155 @@ function StudentDashboard() {
 
 return (
 
-   <div className="min-h-screen bg-gradient-to-br from-blue-100 to-indigo-200">
+   <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900">
 
       <StudentNavbar />
 
-      <div className="flex justify-center items-center py-12 px-4">
+      <div className="max-w-5xl mx-auto px-6 py-10">
 
-         <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden">
+         {/* HEADER */}
 
-            <div className="bg-indigo-600 text-white p-6 text-center">
+         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl mb-8">
 
-               <h1 className="text-4xl font-bold">
+            <h1 className="text-5xl font-bold text-white">
 
-                  Student Report Card
+               🎓 Student Report Card
 
-               </h1>
+            </h1>
 
-               <p className="mt-2 text-indigo-100">
+            <p className="text-gray-300 mt-3">
 
-                  Academic Performance Summary
+               Academic Performance Summary
 
-               </p>
+            </p>
+
+         </div>
+
+         {/* REPORT CARD */}
+
+         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl">
+
+            <div className="grid md:grid-cols-2 gap-6">
+
+               <div>
+
+                  <p className="text-gray-300">
+
+                     Student Name
+
+                  </p>
+
+                  <h2 className="text-2xl font-bold text-white">
+
+                     {student.name}
+
+                  </h2>
+
+               </div>
+
+               <div>
+
+                  <p className="text-gray-300">
+
+                     Email
+
+                  </p>
+
+                  <h2 className="text-xl text-white">
+
+                     {student.email}
+
+                  </h2>
+
+               </div>
+
+               <div>
+
+                  <p className="text-gray-300">
+
+                     Course
+
+                  </p>
+
+                  <h2 className="text-xl text-white">
+
+                     {student.course}
+
+                  </h2>
+
+               </div>
+
+               <div>
+
+                  <p className="text-gray-300">
+
+                     Attendance
+
+                  </p>
+
+                  <h2 className="text-xl text-white">
+
+                     {student.attendance}%
+
+                  </h2>
+
+               </div>
+
+               <div>
+
+                  <p className="text-gray-300">
+
+                     Marks
+
+                  </p>
+
+                  <h2 className="text-xl text-white">
+
+                     {student.marks}
+
+                  </h2>
+
+               </div>
 
             </div>
 
-            <div className="p-8">
+            {/* GRADE */}
 
-               <div className="space-y-5">
+            <div className="mt-10 text-center">
 
-                  <div className="flex justify-between border-b pb-3">
+               <div className="bg-green-500 text-white inline-block px-10 py-5 rounded-2xl shadow-xl">
 
-                     <span className="font-semibold text-gray-700">
+                  <h2 className="text-lg">
 
-                        Name
+                     Final Grade
 
-                     </span>
+                  </h2>
 
-                     <span>
+                  <p className="text-5xl font-bold mt-2">
 
-                        {student.name}
+                     {getGrade()}
 
-                     </span>
-
-                  </div>
-
-                  <div className="flex justify-between border-b pb-3">
-
-                     <span className="font-semibold text-gray-700">
-
-                        Email
-
-                     </span>
-
-                     <span>
-
-                        {student.email}
-
-                     </span>
-
-                  </div>
-
-                  <div className="flex justify-between border-b pb-3">
-
-                     <span className="font-semibold text-gray-700">
-
-                        Course
-
-                     </span>
-
-                     <span>
-
-                        {student.course}
-
-                     </span>
-
-                  </div>
-
-                  <div className="flex justify-between border-b pb-3">
-
-                     <span className="font-semibold text-gray-700">
-
-                        Attendance
-
-                     </span>
-
-                     <span>
-
-                        {student.attendance}%
-
-                     </span>
-
-                  </div>
-
-                  <div className="flex justify-between border-b pb-3">
-
-                     <span className="font-semibold text-gray-700">
-
-                        Marks
-
-                     </span>
-
-                     <span>
-
-                        {student.marks}
-
-                     </span>
-
-                  </div>
+                  </p>
 
                </div>
 
-               <div className="mt-8 text-center">
+            </div>
 
-                  <div className="bg-green-100 text-green-700 inline-block px-8 py-4 rounded-xl shadow">
+            {/* PDF BUTTON */}
 
-                     <h2 className="text-lg font-semibold">
+            <div className="mt-10 text-center">
 
-                        Final Grade
+               <button
 
-                     </h2>
+                  onClick={downloadPDF}
 
-                     <p className="text-4xl font-bold mt-2">
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl shadow-lg transition"
 
-                        {getGrade()}
+               >
 
-                     </p>
+                  Download Report Card
 
-                  </div>
-
-               </div>
-
-               <div className="mt-8 text-center">
-                  <button
-                     onClick={downloadPDF}
-                     className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg"
-                  >
-                     Download PDF
-                  </button>
-               </div>
+               </button>
 
             </div>
 

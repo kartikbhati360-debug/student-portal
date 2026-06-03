@@ -1,8 +1,6 @@
 import { Link, useNavigate } from "react-router-dom"
 
 
-const role = localStorage.getItem("role")
-
 function Navbar({ totalStudents })  {
 
 
@@ -11,7 +9,7 @@ function Navbar({ totalStudents })  {
 
             const handleLogout = () => {
 
-            localStorage.removeItem("token")
+            localStorage.clear()
 
             navigate("/")
         }
@@ -19,42 +17,89 @@ function Navbar({ totalStudents })  {
 
     return (
 
-        <nav className="bg-white shadow-md px-6 py-4 flex justify-between items-center">
-        
-        <h1 className="text-2xl font-bold text-blue-600">
-            🎓 Student Management Portal
-        </h1>
+            <nav className="sticky top-0 z-50 bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg">
 
-        <div className="flex items-center gap-4">
+            <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
-            <Link
-            to="/dashboard"
-            className="font-medium text-white hover:text-gray-600 bg-blue-500 px-4 py-2 rounded-lg "
-            >
-            Dashboard
-            </Link>
+                {/* LOGO */}
 
-            <Link
-            to="/add-student"
-            className="font-medium text-white hover:text-gray-600 px-4 py-2 rounded-lg bg-blue-500"
-            >
-            Add Student
-            </Link>
+                <div className="flex items-center gap-3">
 
-            <div className="bg-blue-500 text-white px-4 py-2 rounded-lg">
-            Students: {totalStudents}
+                <div className="w-12 h-12 rounded-xl bg-indigo-500 flex items-center justify-center text-xl">
+
+                    🎓
+
+                </div>
+
+                <div>
+
+                    <h1 className="text-xl font-bold text-white">
+
+                        Student Management Portal
+
+                    </h1>
+
+                    <p className="text-gray-300 text-xs">
+
+                        Faculty Administration Panel
+
+                    </p>
+
+                </div>
+
+                </div>
+
+                {/* MENU */}
+
+                <div className="flex items-center gap-4">
+
+                    <Link
+
+                        to="/dashboard"
+
+                        className="text-white hover:text-blue-300 transition font-medium"
+
+                    >
+
+                        Dashboard
+
+                    </Link>
+
+                    <Link
+
+                        to="/add-student"
+
+                        className="text-white hover:text-blue-300 transition font-medium"
+
+                    >
+
+                        Add Student
+
+                    </Link>
+
+                    <div className="bg-blue-500/80 text-white px-4 py-2 rounded-xl shadow-lg">
+
+                        👨‍🎓 {totalStudents}
+
+                    </div>
+
+                    <button
+
+                        onClick={handleLogout}
+
+                        className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl shadow-lg transition"
+
+                    >
+
+                        Logout
+
+                    </button>
+
+                </div>
+
             </div>
 
-            <button
-            onClick={handleLogout}
-            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg"
-            >
-            Logout
-            </button>
-
-        </div>
-
-        </nav>
+            </nav>
     )
 }
 

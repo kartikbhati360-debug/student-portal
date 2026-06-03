@@ -62,23 +62,33 @@ function Login() {
 
 return (
 
-   <div className="min-h-screen bg-gradient-to-br from-indigo-500 to-blue-500 flex justify-center items-center">
+   <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 flex justify-center items-center px-4">
 
-      <div className="bg-white p-10 rounded-2xl shadow-2xl w-[400px]">
+      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-10 w-full max-w-md shadow-2xl">
 
-         <h1 className="text-4xl font-bold text-center text-gray-800 mb-2">
+         <div className="text-center mb-8">
 
-            Student Portal
+            <div className="w-20 h-20 bg-indigo-500 rounded-2xl flex items-center justify-center mx-auto text-4xl">
 
-         </h1>
+               🎓
 
-         <p className="text-center text-gray-500 mb-8">
+            </div>
 
-            Login to continue
+            <h1 className="text-4xl font-bold text-white mt-5">
 
-         </p>
+               Welcome Back
 
-         <div className="flex flex-col gap-5">
+            </h1>
+
+            <p className="text-gray-300 mt-2">
+
+               Login to Student Management Portal
+
+            </p>
+
+         </div>
+
+         <div className="space-y-4">
 
             <input
 
@@ -86,9 +96,11 @@ return (
 
                placeholder="Enter Email"
 
+               value={email}
+
                onChange={(e)=>setEmail(e.target.value)}
 
-               className="border p-3 rounded-lg outline-none focus:ring-2 focus:ring-indigo-400"
+               className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
 
             />
 
@@ -98,9 +110,11 @@ return (
 
                placeholder="Enter Password"
 
+               value={password}
+
                onChange={(e)=>setPassword(e.target.value)}
 
-               className="border p-3 rounded-lg outline-none focus:ring-2 focus:ring-indigo-400"
+               className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
 
             />
 
@@ -108,7 +122,7 @@ return (
 
                onClick={handleLogin}
 
-               className="bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold transition"
+               className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-semibold text-lg shadow-lg transition"
 
             >
 
@@ -116,14 +130,21 @@ return (
 
             </button>
 
-            <div className="text-center mt-4">
-               <Link
-                  to="/register"
-                  className="text-blue-600"
-               >
-                  Create Student Account
-               </Link>
-            </div>
+         </div>
+
+         <div className="text-center mt-6">
+
+            <Link
+
+               to="/register"
+
+               className="text-indigo-300 hover:text-white transition"
+
+            >
+
+               Create Student Account
+
+            </Link>
 
          </div>
 

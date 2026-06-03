@@ -7,3 +7,16 @@
    color: white;
 
 }
+
+body {
+
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #312e81,
+    #0f172a
+  );
+
+  min-height: 100vh;
+
+}

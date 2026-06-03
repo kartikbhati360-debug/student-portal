@@ -134,87 +134,108 @@ const deleteStudent = async (id) => {
                     }
 
     return (
-                <div className="p-5 bg-gray-100 min-h-screen">
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900">
                     <Navbar totalStudents={totalStudents} />
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-5">
+                    <div className="max-w-7xl mx-auto px-6 py-10">
 
-                            <div className="bg-blue-500 text-white p-6 rounded-xl shadow-lg">
+                        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-10 shadow-2xl">
 
-                                <h2 className="text-xl font-semibold">
+                            <h1 className="text-5xl font-bold text-white">
 
-                                    Total Students
+                                🎓 Student Management Portal
 
-                                </h2>
+                            </h1>
 
-                                <p className="text-4xl font-bold mt-3">
+                            <p className="text-gray-300 mt-4 text-lg">
 
-                                    {totalStudents}
+                                Manage Students, Attendance, Marks and Reports
 
-                                </p>
-
-                            </div>
-
-                            <div className="bg-green-500 text-white p-6 rounded-xl shadow-lg">
-
-                                <h2 className="text-xl font-semibold">
-
-                                    Average Marks
-
-                                </h2>
-
-                                <p className="text-4xl font-bold mt-3">
-
-                                    {averageMarks}
-
-                                </p>
-
-                            </div>
-
-                            <div className="bg-purple-500 text-white p-6 rounded-xl shadow-lg">
-
-                                <h2 className="text-xl font-semibold">
-
-                                    Top Marks
-
-                                </h2>
-
-                                <p className="text-4xl font-bold mt-3">
-
-                                    {topMarks}
-
-                                </p>
-
-                            </div>
+                            </p>
 
                         </div>
 
-                    <div className="p-5">
+                    </div>
 
-                        <input
+                    <div className="grid md:grid-cols-3 gap-6 max-w-7xl mx-auto px-6 mb-10">
 
-                            type="text"
+                    <div className="bg-blue-500 rounded-3xl p-6 shadow-xl">
 
-                            placeholder="Search Student"
+                        <h2 className="text-white text-lg">
 
-                            value={search}
+                            Total Students
 
-                            onChange={(e)=>setSearch(e.target.value)}
+                        </h2>
 
-                            className="border bg-white shadow-sm p-4 rounded-xl w-full mb-5 outline-none focus:ring-2 focus:ring-indigo-400"
-                        />
+                        <p className="text-5xl font-bold text-white mt-3">
+
+                            {totalStudents}
+
+                        </p>
 
                     </div>
 
-                    <div className="px-5">
+                    <div className="bg-green-500 rounded-3xl p-6 shadow-xl">
 
-                    <h1 className="text-4xl font-bold text-gray-800">
+                        <h2 className="text-white text-lg">
 
-                        Dashboard
+                            Average Marks
+
+                        </h2>
+
+                        <p className="text-5xl font-bold text-white mt-3">
+
+                            {averageMarks}
+
+                        </p>
+
+                    </div>
+
+                    <div className="bg-purple-500 rounded-3xl p-6 shadow-xl">
+
+                        <h2 className="text-white text-lg">
+
+                            Top Marks
+
+                        </h2>
+
+                        <p className="text-5xl font-bold text-white mt-3">
+
+                            {topMarks}
+
+                        </p>
+
+                    </div>
+
+                    </div>
+
+                    <div className="max-w-7xl mx-auto px-6 mb-10">
+
+                    <input
+
+                        type="text"
+
+                        placeholder="🔍 Search Student..."
+
+                        value={search}
+
+                        onChange={(e)=>setSearch(e.target.value)}
+
+                        className="w-full p-5 rounded-2xl bg-white shadow-xl outline-none text-lg"
+
+                    />
+
+                    </div>
+
+                    <div className="max-w-7xl mx-auto px-6 mb-8">
+
+                    <h1 className="text-4xl font-bold text-white">
+
+                        Faculty Dashboard
 
                     </h1>
 
-                    <p className="text-gray-500 mt-2">
+                    <p className="text-gray-300 mt-2 text-lg">
 
                         Manage all student records here
 
@@ -245,11 +266,12 @@ const deleteStudent = async (id) => {
                         filteredStudents.map((student)=> {
 
                             return (
+                                <div className="max-w-7xl mx-auto px-6">
                                 <div
 
                                 key={student._id}
 
-                                className="bg-white shadow-md hover:shadow-2xl transition duration-300 p-6 rounded-2xl mb-5 border"
+                                className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl mb-6 hover:scale-[1.02] transition"
 
                                 >
 
@@ -263,11 +285,15 @@ const deleteStudent = async (id) => {
 
                                     <div>
 
-                                        <h2 className="text-2xl font-bold">
+                                        <div className="flex justify-between items-center mb-5">
+
+                                        <h2 className="text-3xl font-bold text-white">
 
                                             {student.name}
 
                                         </h2>
+
+                                        </div>
 
                                         <p className="text-gray-500">
 
@@ -279,66 +305,75 @@ const deleteStudent = async (id) => {
 
                                     </div>
 
-                                <p className="font-medium text-indigo-600">
-                                      📚 {student.course}
+                                <div className="space-y-3 text-gray-200 text-lg">
+
+                                    <p>
+
+                                        📧 {student.email}
+
                                     </p>
 
-                                <div className="mt-2">
-                                    <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
+                                    <p>
 
-                                    Attendance: {student.attendance}
+                                        📊 Attendance: {student.attendance}%
 
-                                    </span>
+                                    </p>
+
+                                    <p>
+
+                                        📝 Marks: {student.marks}
+
+                                    </p>
+
+                                    <p>
+                                        📚 {student.course}
+                                    </p>
 
                                 </div>
 
-                                <div className="mt-3">
+                                <div className="flex gap-3 mt-6">
 
-                                    <span className="bg-green-100 text-blue-700 px-3 py-1 rounded-full">
+                                <Link to={`/edit-student/${student._id}`}>
 
-                                    Marks: {student.marks}
+                                    <button className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-xl shadow-lg">
 
-                                    </span>
-
-                                </div>
-
-                                <div className="flex gap-3 mt-3">
-
-                                    <Link to={`/edit-student/${student._id}`}>
-
-                                        <button className="bg-blue-500 hover:bg-blue-600 transition text-white px-4 py-2 rounded-lg">
-
-                                            Edit
-
-                                        </button>
-
-                                    </Link>
-
-                                    <button
-
-                                        onClick={() => deleteStudent(student._id)}
-
-                                        className="bg-red-500 hover:bg-red-600 transition text-white px-4 py-2 rounded-lg"
-
-                                    >
-
-                                        Delete
+                                        Edit
 
                                     </button>
 
-                                    <Link to={`/report/${student._id}`}>
+                                </Link>
 
-                                        <button className="bg-green-500 hover:bg-green-600 transition text-white px-4 py-2 rounded-lg">
-                                            Report
-                                        </button>
-                                    </Link>
+                                <button
 
-                                    </div>
+                                    onClick={() => deleteStudent(student._id)}
 
+                                    className="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl shadow-lg"
+
+                                >
+
+                                    Delete
+
+                                </button>
+
+                                <Link to={`/report/${student._id}`}>
+
+                                    <button className="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl shadow-lg">
+
+                                        Report
+
+                                    </button>
+
+                                </Link>
+
+                                </div>
+
+                                </div>
                                 </div>
                             )
                         })
                     )}
+
+
                 </div>
 
 

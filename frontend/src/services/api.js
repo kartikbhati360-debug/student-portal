@@ -2,7 +2,7 @@ import axios from "axios"
 
 const API = axios.create({
     
-    baseURL: "https://student-portal-api.onrender.com/api"
+    baseURL: "https://student-portal-cpbh.onrender.com/api"
 })
 
 export default API

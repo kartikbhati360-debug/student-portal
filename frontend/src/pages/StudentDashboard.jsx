@@ -104,19 +104,19 @@ return (
 
       <StudentNavbar />
 
-      <div className="max-w-5xl mx-auto px-6 py-10">
+      <div className="max-w-5xl mx-auto px-4 py-6 md:px-6 md:py-10">
 
          {/* HEADER */}
 
-         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl mb-8">
+         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 md:p-8 shadow-2xl mb-8">
 
-            <h1 className="text-5xl font-bold text-white">
+            <h1 className="text-2xl md:text-5xl font-bold text-white">
 
                🎓 Student Report Card
 
             </h1>
 
-            <p className="text-gray-300 mt-3">
+            <p className="text-gray-300 mt-3 text-sm md:text-base">
 
                Academic Performance Summary
 
@@ -126,7 +126,7 @@ return (
 
          {/* REPORT CARD */}
 
-         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl">
+         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 md:p-8 shadow-2xl">
 
             <div className="grid md:grid-cols-2 gap-6">
 
@@ -154,7 +154,7 @@ return (
 
                   </p>
 
-                  <h2 className="text-xl text-white">
+                  <h2 className="text-lg md:text-xl text-white break-all">
 
                      {student.email}
 
@@ -216,7 +216,7 @@ return (
 
             <div className="mt-10 text-center">
 
-               <div className="bg-green-500 text-white inline-block px-10 py-5 rounded-2xl shadow-xl">
+               <div className="bg-green-500 text-white inline-block px-6 md:px-10 py-4 md:py-5 rounded-2xl shadow-xl">
 
                   <h2 className="text-lg">
 
@@ -224,7 +224,7 @@ return (
 
                   </h2>
 
-                  <p className="text-5xl font-bold mt-2">
+                  <p className="text-3xl md:text-5xl font-bold mt-2">
 
                      {getGrade()}
 
@@ -242,7 +242,7 @@ return (
 
                   onClick={downloadPDF}
 
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-6 md:px-8 py-3 md:py-4 rounded-xl shadow-lg transition"
 
                >
 

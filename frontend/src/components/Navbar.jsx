@@ -19,11 +19,11 @@ function Navbar({ totalStudents })  {
 
             <nav className="sticky top-0 z-50 bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg">
 
-            <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
 
                 {/* LOGO */}
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
 
                 <div className="w-12 h-12 rounded-xl bg-indigo-500 flex items-center justify-center text-xl">
 
@@ -33,13 +33,13 @@ function Navbar({ totalStudents })  {
 
                 <div>
 
-                    <h1 className="text-xl font-bold text-white">
+                    <h1 className="text-lg md:text-xl font-bold text-white">
 
                         Student Management Portal
 
                     </h1>
 
-                    <p className="text-gray-300 text-xs">
+                    <p className="text-gray-300 text-xs md:text-sm">
 
                         Faculty Administration Panel
 
@@ -51,13 +51,13 @@ function Navbar({ totalStudents })  {
 
                 {/* MENU */}
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
 
                     <Link
 
                         to="/dashboard"
 
-                        className="text-white hover:text-blue-300 transition font-medium"
+                        className="text-white hover:text-blue-300 transition font-medium text-sm md:text-base"
 
                     >
 
@@ -69,7 +69,7 @@ function Navbar({ totalStudents })  {
 
                         to="/add-student"
 
-                        className="text-white hover:text-blue-300 transition font-medium"
+                        className="text-white hover:text-blue-300 transition font-medium text-sm md:text-base"
 
                     >
 
@@ -77,7 +77,7 @@ function Navbar({ totalStudents })  {
 
                     </Link>
 
-                    <div className="bg-blue-500/80 text-white px-4 py-2 rounded-xl shadow-lg">
+                    <div className="bg-blue-500/80 text-white px-3 md:px-4 py-2 rounded-xl shadow-lg text-sm md:text-base">
 
                         👨‍🎓 {totalStudents}
 
@@ -87,7 +87,7 @@ function Navbar({ totalStudents })  {
 
                         onClick={handleLogout}
 
-                        className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl shadow-lg transition"
+                        className="bg-red-500 hover:bg-red-600 text-white px-3 md:px-4 py-2 rounded-xl shadow-lg transition text-sm md:text-base"
 
                     >
 

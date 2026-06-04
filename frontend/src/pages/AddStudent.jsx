@@ -72,13 +72,13 @@ function AddStudent() {
 
             <div className="max-w-7xl mx-auto px-6 pt-8">
 
-         <h1 className="text-white text-4xl font-bold">
+         <h1 className="text-white text-2xl md:text-4xl font-bold">
 
             Student Management
 
          </h1>
 
-         <p className="text-gray-300 mt-2">
+         <p className="text-gray-300 mt-2 text-sm md:text-base">
 
             Add and manage student records efficiently
 
@@ -88,9 +88,9 @@ function AddStudent() {
 
       <div className="flex justify-center items-center py-12 px-4">
 
-         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 w-full max-w-lg shadow-2xl">
+         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 md:p-8 w-full max-w-lg shadow-2xl">
 
-            <h1 className="text-4xl font-bold text-white text-center mb-2">
+            <h1 className="text-2xl md:text-4xl font-bold text-white text-center mb-2">
 
                Add Student
 
@@ -102,7 +102,7 @@ function AddStudent() {
 
             </p>
 
-            <div className="flex flex-col gap-4 space-y-4">
+            <div className="flex flex-col gap-4">
 
                <input
                   type="text"
@@ -110,7 +110,7 @@ function AddStudent() {
                   value={student.name}
                   placeholder="Enter Name"
                   onChange={handleChange}
-                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -119,7 +119,7 @@ function AddStudent() {
                   value={student.email}
                   placeholder="Enter Email"
                   onChange={handleChange}
-                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -128,7 +128,7 @@ function AddStudent() {
                   value={student.course}
                   placeholder="Enter Course"
                   onChange={handleChange}
-                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -137,7 +137,7 @@ function AddStudent() {
                   value={student.attendance}
                   placeholder="Attendance"
                   onChange={handleChange}
-                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -146,14 +146,14 @@ function AddStudent() {
                   value={student.marks}
                   placeholder="Marks"
                   onChange={handleChange}
-                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <button
 
                   onClick={handleSubmit}
 
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-semibold text-lg shadow-lg transition mt-6"
+                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 md:py-4 rounded-xl font-semibold text-base md:text-lg shadow-lg transition mt-6"
 
                >
 

@@ -118,6 +118,23 @@ function EditStudent() {
    }
 
 }
+if (!student) {
+
+   return (
+
+      <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900">
+
+         <h1 className="text-white text-2xl">
+
+            Loading...
+
+         </h1>
+
+      </div>
+
+   )
+
+}
 
     return (
 
@@ -125,11 +142,11 @@ function EditStudent() {
 
       <Navbar />
 
-      <div className="flex justify-center items-center py-10">
+      <div className="flex justify-center items-center py-10 px-4">
 
-         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 w-[500px] shadow-2xl">
+         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 md:p-8 w-full max-w-lg shadow-2xl">
 
-            <h1 className="text-3xl font-bold mb-6 text-center text-white">
+            <h1 className="text-2xl md:text-3xl font-bold mb-6 text-center text-white">
 
                Edit Student
 
@@ -142,7 +159,7 @@ function EditStudent() {
                   name="name"
                   value={student.name}
                   onChange={handleChange}
-                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -150,7 +167,7 @@ function EditStudent() {
                   name="email"
                   value={student.email}
                   onChange={handleChange}
-                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -158,7 +175,7 @@ function EditStudent() {
                   name="course"
                   value={student.course}
                   onChange={handleChange}
-                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -166,7 +183,7 @@ function EditStudent() {
                   name="attendance"
                   value={student.attendance}
                   onChange={handleChange}
-                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <input
@@ -174,12 +191,12 @@ function EditStudent() {
                   name="marks"
                   value={student.marks}
                   onChange={handleChange}
-                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-white/20 border border-white/20 text-white placeholder-gray-300 p-3 md:p-4 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500"
                />
 
                <button
                   onClick={handleUpdate}
-                  className="bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-semibold transition"
+                  className="bg-green-500 hover:bg-green-600 text-white py-3 md:py-4 rounded-xl font-semibold transition text-sm md:text-base"
                >
 
                   Update Student

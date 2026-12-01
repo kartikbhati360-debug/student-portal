@@ -11,9 +11,18 @@ connectDB()
 
 const app = express()
 
+const cors = require("cors");
+
+app.use(
+  cors({
+    origin: "https://student-portal-taupe-xi.vercel.app",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 //Middleware
 
-app.use(cors())
 app.use(express.json())
 
 // Routes
